@@ -14,7 +14,7 @@
     "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "viem": "latest",
+    "viem": "2.55.18",
     "vite": "latest"
   },
   "devDependencies": {
