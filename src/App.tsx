@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { ArrowDown, ArrowUpRight, BarChart3, ChevronDown, CircleHelp, Copy, ExternalLink, Flame, Menu, Plus, Search, Settings2, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react'
 import { buildPreview, verifyGiwaDeployment } from './lib/ammora'
+import BuilderMission from './BuilderMission'
+import './mission.css'
 
 const tokens = [
   { symbol: 'MORA', name: 'Moralume', price: '0.00042', change: '+24.8%', volume: '278.36', color: 'violet', icon: 'M' },
@@ -61,6 +63,7 @@ function App() {
     <main className="main-content">
       <header className="topbar"><div className="mobile-brand">✦ GIWA<span>PUMP</span></div><div className="search"><Search size={17} /><span>Search tokens, launches...</span><kbd>/</kbd></div><button className="connect" onClick={connectWallet}><Wallet size={16} />{walletAddress ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}` : 'Connect wallet'}</button><button className="icon-btn"><Menu size={18} /></button></header>
       <div className="page-wrap">
+        <BuilderMission />
         <section className="hero"><div><div className="eyebrow"><span className="pulse" /> THE MEMECOIN LAUNCHPAD ON GIWA</div><h1>Find the next<br /><em>100x</em> coin.</h1><p>Discover, trade, and launch tokens on the fastest-growing testnet ecosystem.</p><div className="hero-actions"><button className="primary" onClick={() => setShowLaunch(true)}><Plus size={17} /> Launch a token</button><button className="secondary" onClick={() => setActive('Leaderboard')}>Explore launches <ArrowUpRight size={16} /></button></div></div><div className="hero-art"><div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="orbital-center">✦</div><div className="floating-tag tag-one">$MORA <span>+24.8%</span></div><div className="floating-tag tag-two">$NORI <span>+18.4%</span></div></div></section>
         <section className="stats"><div><span>24h volume</span><strong>1,473.28 <small>WETH</small></strong><i>+18.6%</i></div><div><span>Tokens launched</span><strong>2,408</strong><i>+126 this week</i></div><div><span>Graduated markets</span><strong>84</strong><i>+9 this week</i></div><div className="chain-stat"><span>Built on</span><strong><span className="chain-logo">✦</span> GIWA</strong><i>Sepolia testnet</i></div></section>
         <section className="section-head"><div><div className="eyebrow">LIVE MARKETS</div><h2>Trending on GIWA</h2></div><button className="view-all" onClick={() => setActive('Leaderboard')}>View all <ArrowUpRight size={15} /></button></section>
